@@ -1,1 +1,94 @@
-
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>الحرب الكبرى</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#17251b;color:white;font-family:Arial;overflow:hidden;touch-action:none}
+#game{height:100dvh;position:relative;background:linear-gradient(#78918a 0 45%,#566b42 45% 100%)}
+#sky{position:absolute;inset:0 0 55% ;background:linear-gradient(#6d9ca8,#c3c4a0)}
+#ground{position:absolute;inset:45% 0 0;background:repeating-linear-gradient(0deg,#435b32 0 35px,#526a39 36px 70px)}
+#sun{position:absolute;top:10%;left:15%;width:55px;height:55px;border-radius:50%;background:#f5d78b}
+#hill{position:absolute;bottom:48%;left:-5%;width:110%;height:100px;background:#66794c;clip-path:polygon(0 100%,20% 10%,40% 100%,65% 0,100% 100%)}
+#enemy{position:absolute;top:43%;left:50%;font-size:48px;transform:translateX(-50%)}
+#hud{position:absolute;top:10px;right:10px;left:10px;display:flex;justify-content:space-between;gap:8px}
+.panel{background:#111b;color:white;padding:9px;border:1px solid #ffffff66;border-radius:9px}
+#controls{position:absolute;bottom:15px;left:15px;right:15px;display:flex;justify-content:space-between;align-items:end}
+.pad{display:grid;grid-template-columns:50px 50px 50px;gap:5px}
+button{background:#18251dcc;color:white;border:1px solid #ffffff88;border-radius:12px;padding:13px;font-size:17px}
+button:active{background:#829b4c}
+.actions{display:grid;grid-template-columns:repeat(2,65px);gap:7px}
+#message{position:absolute;top:35%;width:100%;text-align:center;font-size:25px;font-weight:bold;text-shadow:2px 2px #000}
+#start{position:absolute;inset:0;background:#000b;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:20px;z-index:5}
+#start button{font-size:22px;background:#536e37}
+</style>
+</head>
+<body>
+<div id="game">
+<div id="sky"></div><div id="sun"></div><div id="ground"></div><div id="hill"></div>
+<div id="enemy">🪖</div>
+<div id="hud">
+<div class="panel">❤️ الصحة: <span id="hp">100</span></div>
+<div class="panel">🔫 الذخيرة: <span id="ammo">30</span></div>
+<div class="panel">⭐ النقاط: <span id="score">0</span></div>
+</div>
+<div id="message">استعد للمعركة</div>
+<div id="controls">
+<div class="pad">
+<button onclick="move('يسار')">◀</button><button onclick="move('أمام')">▲</button><button onclick="move('يمين')">▶</button>
+<button onclick="move('خلف')">▼</button>
+</div>
+<div class="actions">
+<button onclick="shoot()">إطلاق 🔫</button>
+<button onclick="reload()">تعبئة</button>
+<button onclick="heal()">علاج ❤️</button>
+<button onclick="capture()">احتلال ⭐</button>
+</div>
+</div>
+<div id="start">
+<h1>⚔️ الحرب الكبرى</h1>
+<p>قاتل واحتل المنطقة!</p>
+<button onclick="begin()">ابدأ اللعب</button>
+</div>
+</div>
+<script>
+let hp=100,ammo=30,score=0,playing=false;
+function begin(){
+playing=true;
+document.getElementById('start').style.display='none';
+document.getElementById('message').textContent='بدأت المعركة!';
+}
+function move(d){
+if(!playing)return;
+document.getElementById('message').textContent='تتحرك: '+d;
+}
+function shoot(){
+if(!playing)return;
+if(ammo<=0){document.getElementById('message').textContent='الذخيرة انتهت! عبّئ';return;}
+ammo--;
+score+=10;
+document.getElementById('ammo').textContent=ammo;
+document.getElementById('score').textContent=score;
+document.getElementById('message').textContent='🎯 إصابة! +10';
+}
+function reload(){
+ammo=30;
+document.getElementById('ammo').textContent=ammo;
+document.getElementById('message').textContent='تمت تعبئة الذخيرة';
+}
+function heal(){
+hp=Math.min(100,hp+25);
+document.getElementById('hp').textContent=hp;
+document.getElementById('message').textContent='❤️ استعدت بعض الصحة';
+}
+function capture(){
+if(!playing)return;
+document.getElementById('message').textContent='🏳️ تم احتلال المنطقة!';
+score+=100;
+document.getElementById('score').textContent=score;
+}
+</script>
+</body>
+</html>
